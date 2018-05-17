@@ -63,18 +63,27 @@ The ng-app directive defines the application, the ng-controller directive define
 `<div ng-app="myApp" ng-controller="myCtrl">`
 
 `First Name: <input type="text" ng-model="firstName"><br>`
+
 `Last Name: <input type="text" ng-model="lastName"><br>`
+
 `<br>`
+
 `Full Name: {{firstName + " " + lastName}}`
 
 `</div>`
 
 `<script>`
+
 `var app = angular.module('myApp', []);`
+
 `app.controller('myCtrl', function($scope) {`
+
     `$scope.firstName= "John";`
+
     `$scope.lastName= "Doe";`
+
 `});`
+
 `</script>`
 
 **AngularJS Module**
@@ -84,6 +93,66 @@ The ng-app directive defines the application, the ng-controller directive define
 **AngularJS Controller**
 
 `app.controller('myCtrl', function($scope) {`
+
     `$scope.firstName= "John";`
+
     `$scope.lastName= "Doe";`
+
 `});`
+
+You can write expressions wherever you like, AngularJS will simply resolve the expression and return the result.
+
+Example: Let AngularJS change the value of CSS properties.
+
+Change the color of the input box below, by changing its value:
+
+`<p>Change the value of the input field:</p>`
+
+`<div ng-app="" ng-init="myCol='lightblue'">`
+
+`<input style="background-color:{{myCol}}" ng-model="myCol">`
+
+`</div>`
+
+### AngularJS Numbers
+
+AngularJS numbers are like JavaScript numbers:
+
+`<div ng-app="" ng-init="quantity=1;cost=5">`
+
+`<p>Total in dollar: {{ quantity * cost }}</p>`
+
+`</div>`
+
+### AngularJS Objects
+
+AngularJS objects are like JavaScript objects:
+
+`<div ng-app="" ng-init="person={firstName:'John',lastName:'Doe'}">`
+
+`<p>The name is {{ person.lastName }}</p>`
+
+`</div>`
+
+### AngularJS Arrays
+
+AngularJS arrays are like JavaScript arrays:
+
+`<div ng-app="" ng-init="points=[1,15,19,2,40]">`
+
+`<p>The third result is {{ points[2] }}</p>`
+
+`</div>`
+
+### AngularJS Expressions vs. JavaScript Expressions
+
+* Like JavaScript expressions, AngularJS expressions can contain literals, operators, and variables.
+* Unlike JavaScript expressions, AngularJS expressions can be written inside HTML.
+* AngularJS expressions do not support conditionals, loops, and exceptions, while JavaScript expressions do.
+* AngularJS expressions support filters, while JavaScript expressions do not.
+
+
+
+
+
+
