@@ -151,8 +151,100 @@ AngularJS arrays are like JavaScript arrays:
 * AngularJS expressions do not support conditionals, loops, and exceptions, while JavaScript expressions do.
 * AngularJS expressions support filters, while JavaScript expressions do not.
 
+### AngularJS Modules
+
+An AngularJS module defines an application.
+
+The module is a container for the different parts of an application.
+
+The module is a container for the application controllers.
+
+Controllers always belong to a module.
+
+**Creating a Module**
+
+A module is created by using the AngularJS function angular.module
+
+`<div ng-app="myApp">...</div>`
+
+`<script>`
+
+`var app = angular.module("myApp", []); `
+
+`</script>`
+
+The "myApp" parameter refers to an HTML element in which the application will run.
+
+Now you can add controllers, directives, filters, and more, to your AngularJS application.
+
+### AngularJS Directives
+
+AngularJS directives are extended HTML attributes with the prefix ng-.
+
+* The ng-app directive initializes an AngularJS application.
+* The ng-init directive initializes application data.
+* The ng-model directive binds the value of HTML controls (input, select, textarea) to application data.
+
+### Repeating HTML Elements
+
+The ng-repeat directive repeats an HTML element:
+
+`<div ng-app="" ng-init="names=['Jani','Hege','Kai']">`
+
+  `<ul>`
+
+    `<li ng-repeat="x in names">`
+
+      `{{ x }}`
+
+    `</li>`
+
+  `</ul>`
+
+`</div>`
 
 
+The ng-repeat directive actually clones HTML elements once for each item in a collection.
+
+The ng-repeat directive used on an array of objects:
+
+`<div ng-app="" ng-init="names=[`
+`{name:'Jani',country:'Norway'},`
+`{name:'Hege',country:'Sweden'},`
+`{name:'Kai',country:'Denmark'}]">`
+
+`<ul>`
+
+  `<li ng-repeat="x in names">`
+
+    `{{ x.name + ', ' + x.country }}`
+
+  `</li>`
+
+`</ul>`
+
+`</div>`
+
+### The ng-app Directive
+
+* The ng-app directive defines the root element of an AngularJS application.
+* The ng-app directive will auto-bootstrap (automatically initialize) the application when a web page is loaded.
+
+### The ng-init Directive
+
+* The ng-init directive defines initial values for an AngularJS application.
+* Normally, you will not use ng-init. You will use a controller or module instead.
+
+### The ng-model Directive
+
+The ng-model directive binds the value of HTML controls (input, select, textarea) to application data.
+
+**The ng-model directive can also:**
+
+* Provide type validation for application data (number, email, required).
+* Provide status for application data (invalid, dirty, touched, error).
+* Provide CSS classes for HTML elements.
+* Bind HTML elements to HTML forms.
 
 
-
+### Create New Directives
