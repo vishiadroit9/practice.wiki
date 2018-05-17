@@ -316,3 +316,169 @@ Example to invoke new directive as :+1:
 `</body>`
 
 
+### Restrictions
+
+You can restrict your directives to only be invoked by some of the methods.
+
+The legal restrict values are:
+
+* E for Element name
+* A for Attribute
+* C for Class
+* M for Comment
+By default the value is EA, meaning that both Element names and attribute names can invoke the directive.
+
+`<body ng-app="myApp">`
+
+`<w3-test-directive></w3-test-directive>`
+
+`<div w3-test-directive></div>`
+
+`<script>`
+`var app = angular.module("myApp", []);`
+`app.directive("w3TestDirective", function() {`
+    `return {`
+        `restrict : "A",`
+        `template : "<h1>Made by a directive!</h1>"`
+    `};`
+`});`
+`</script>`
+
+`<p><strong>Note:</strong> By setting the <strong>restrict</strong> property to "A", only the HTML element with the "w3-test-directive" attribute has invoked the directive.</p>`
+
+`</body>`
+
+
+### The ng-model Directive
+
+With the ng-model directive you can bind the value of an input field to a variable created in AngularJS.
+
+**Two-Way Binding**
+The binding goes both ways. If the user changes the value inside the input field, the AngularJS property will also change its value:
+
+**Example:**
+
+`<body>`
+
+`<div ng-app="myApp" ng-controller="myCtrl">`
+`Name: <input ng-model="name">`
+`<h1>You entered: {{name}}</h1>`
+`</div>`
+
+`<script>`
+`var app = angular.module('myApp', []);`
+`app.controller('myCtrl', function($scope) {`
+    `$scope.name = "John Doe";`
+`});`
+`</script>`
+
+`<p>Change the name inside the input field, and you will see the name in the header changes accordingly.</p>`
+
+`</body>`
+
+**Validate User Input**
+
+The ng-model directive can provide type validation for application data (number, e-mail, required):
+
+`<body>`
+
+`<form ng-app="" name="myForm">`
+    `Email:`
+    `<input type="email" name="myAddress" ng-model="text">`
+    `<span ng-show="myForm.myAddress.$error.email" style="color:red">Not a valid e-mail address</span>`
+`</form>`
+
+`<p>Enter your e-mail address in the input field. AngularJS will display an errormessage if the address is not an e-mail.</p>`
+
+`</body>`
+
+**Application Status**
+
+The ng-model directive can provide status for application data (invalid, dirty, touched, error):
+
+`<body>`
+
+`<form ng-app="" name="myForm" ng-init="myText = '23'">`
+
+`Email:`
+`<input type="email" name="myAddress" ng-model="myText" required>`
+`<p>Edit the e-mail address, and try to change the status.</p>`
+`<h1>Status</h1>`
+`<p>Valid: {{myForm.myAddress.$valid}} (if true, the value meets all criteria).</p>`
+`<p>Dirty: {{myForm.myAddress.$dirty}} (if true, the value has been changed).</p>`
+`<p>Touched: {{myForm.myAddress.$touched}} (if true, the field has been in focus).</p>`
+
+`</form>`
+
+`</body>`
+
+**CSS Classes**
+The ng-model directive provides CSS classes for HTML elements, depending on their status:
+
+`<style>`
+`input.ng-invalid {`
+    `background-color: lightblue;`
+`}`
+`</style>`
+`<body>`
+
+`<form ng-app="" name="myForm">`
+    `Enter your name:`
+    `<input name="myName" ng-model="myText" required>`
+`</form>`
+
+`<p>Edit the text field and it will get/lose classes according to the status.</p>`
+`<p><b>Note:</b> A text field with the "required" attribute is not valid when it is empty.</p>`
+
+`</body>`
+
+The ng-model directive adds/removes the following classes, according to the status of the form field:
+
+ng-empty
+ng-not-empty
+ng-touched
+ng-untouched
+ng-valid
+ng-invalid
+ng-dirty
+ng-pending
+ng-pristine
+
+
+**Root Scope**
+
+All applications have a $rootScope which is the scope created on the HTML element that contains the ng-app directive.
+The **rootScope **is available in the entire application.
+If a variable has the same name in both the current scope and in the rootScope, the application uses the one in the current scope.
+
+`<body ng-app="myApp">`
+
+`<p>The rootScope's favorite color:</p>`
+`<h1>{{color}}</h1>`
+
+`<div ng-controller="myCtrl">`
+
+`<p>The scope of the controller's favorite color:</p>`
+`<h1>{{color}}</h1>`
+
+`</div>`
+
+`<p>The rootScope's favorite color is still:</p>`
+`<h1>{{color}}</h1>`
+
+`<script>`
+`var app = angular.module('myApp', []);`
+`app.run(function($rootScope) {`
+    `$rootScope.color = 'blue';`
+`});`
+`app.controller('myCtrl', function($scope) {`
+    `$scope.color = "red";`
+`});`
+`</script>`
+
+`<p>Notice that controller's color variable does not overwrite the rootScope's color value.</p>`
+
+`</body>`
+
+
+
